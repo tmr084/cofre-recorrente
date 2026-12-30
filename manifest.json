@@ -1,0 +1,18 @@
+{
+  "name": "CofreRecorrente — Seguros e Faturas",
+  "short_name": "CofreRecorrente",
+  "description": "Gestão privada de seguros, subscrições e faturas a pagar com referências Multibanco.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
