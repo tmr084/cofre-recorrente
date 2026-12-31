@@ -448,8 +448,7 @@
   <!-- ==================== LÓGICA DA APLICAÇÃO (SUPABASE) ==================== -->
   <script>
     // =========================================================================
-    // 1. CONFIGURAÇÃO SUPABASE — COLA AQUI AS TUAS 2 CHAVES!
-    //    (No painel do Supabase: Project Settings -> API)
+    // 1. CONFIGURAÇÃO SUPABASE
     // =========================================================================
     const SUPABASE_URL = "https://keamnrivtllgqlavydrj.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_COBXUCexCtK83lP79UODtA_01nSRJ15";
@@ -635,10 +634,12 @@
         appShell.classList.remove('hidden');
         document.getElementById('user-badge').textContent = user.email || 'Sessão segura';
         fetchContracts();
+        if (window.updatePushButtonVisibility) window.updatePushButtonVisibility(true);
       } else {
         contracts = [];
         appShell.classList.add('hidden');
         authScreen.classList.remove('hidden');
+        if (window.updatePushButtonVisibility) window.updatePushButtonVisibility(false);
       }
     };
 
@@ -741,7 +742,7 @@
       showToast('A abrir printscreen seguro...', 'info');
       const { data, error } = await sb.storage
         .from('faturas')
-        .createSignedUrl(item.attachment_path, 300); // Válido por 5 minutos
+        .createSignedUrl(item.attachment_path, 300);
 
       if (error || !data?.signedUrl) {
         showToast('Erro ao abrir imagem.', 'error');
@@ -804,7 +805,7 @@
         .update({
           renewal_date: nextDate,
           is_paid: false,
-          mb_reference: null, // Limpa referência antiga para o próximo período
+          mb_reference: null,
           updated_at: new Date().toISOString()
         })
         .eq('id', item.id);
@@ -938,7 +939,6 @@
       document.getElementById('metric-upcoming').textContent = String(upcomingCount);
       document.getElementById('metric-total').textContent = String(contracts.length);
 
-      // Banner urgente
       const urgentBanner = document.getElementById('urgent-banner');
       if (upcomingCount > 0) {
         urgentBanner.classList.remove('hidden');
@@ -950,7 +950,6 @@
         urgentBanner.classList.add('hidden');
       }
 
-      // Gráfico categorias
       const chartSection = document.getElementById('category-chart-section');
       const barsContainer = document.getElementById('category-bars');
       if (contracts.length === 0 || totalMonthly === 0) {
@@ -1035,7 +1034,6 @@
       });
 
       filtered.sort((a, b) => {
-        // Por pagar aparecem primeiro
         if (a.is_paid !== b.is_paid) return a.is_paid ? 1 : -1;
         if (sortBy === 'renewal') return getDaysRemaining(a.renewal_date) - getDaysRemaining(b.renewal_date);
         if (sortBy === 'cost') return Number(b.amount) - Number(a.amount);
@@ -1328,6 +1326,89 @@
     });
 
     initApp();
+  </script>
+
+  <!-- ==================== WEB PUSH NOTIFICAÇÕES ==================== -->
+  <script>
+    (function() {
+      const VAPID_PUBLIC_KEY = "BNgA2O4qpxHfr8xOUjqv0GZPnanP-Z6Jf1o2T9vSpTSlJanqUPPCwUH80Twwvl86ZkMEunXs_JyPSUUqRgk21eA";
+
+      function urlBase64ToUint8Array(base64String) {
+        const padding = "=".repeat((4 - (base64String.length % 4)) % 4);
+        const base64 = (base64String + padding).replace(/-/g, "+").replace(/_/g, "/");
+        const rawData = atob(base64);
+        return Uint8Array.from([...rawData].map((c) => c.charCodeAt(0)));
+      }
+
+      const btn = document.createElement("button");
+      btn.textContent = "🔔 Ativar Notificações";
+      btn.style.cssText = "display:none;position:fixed;bottom:18px;left:18px;z-index:40;background:#2563eb;color:#fff;border:none;padding:10px 14px;border-radius:12px;font-weight:600;font-size:13px;box-shadow:0 4px 12px rgba(0,0,0,0.2);cursor:pointer;transition:background 0.2s;";
+
+      async function checkExistingSubscription() {
+        if (!("serviceWorker" in navigator) || !("PushManager" in window)) return;
+        try {
+          const reg = await navigator.serviceWorker.ready;
+          const sub = await reg.pushManager.getSubscription();
+          if (sub && Notification.permission === "granted") {
+            btn.textContent = "🔔 Notificações Ativas";
+            btn.style.background = "#16a34a";
+          }
+        } catch {}
+      }
+
+      window.updatePushButtonVisibility = (isLoggedIn) => {
+        btn.style.display = isLoggedIn ? "inline-flex" : "none";
+        if (isLoggedIn) checkExistingSubscription();
+      };
+
+      async function ativarPush() {
+        try {
+          if (!("serviceWorker" in navigator) || !("PushManager" in window)) {
+            showToast("No iPad/iPhone, adiciona primeiro a app ao Ecrã Principal e abre-a a partir daí.", "info");
+            return;
+          }
+          const perm = await Notification.requestPermission();
+          if (perm !== "granted") {
+            showToast("Permissão de notificações recusada.", "error");
+            return;
+          }
+
+          const reg = await navigator.serviceWorker.register("sw.js");
+          await navigator.serviceWorker.ready;
+
+          let sub = await reg.pushManager.getSubscription();
+          if (!sub) {
+            sub = await reg.pushManager.subscribe({
+              userVisibleOnly: true,
+              applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY),
+            });
+          }
+
+          const keys = sub.toJSON().keys;
+          if (!sb || !currentUser) {
+            showToast("Faz login na app primeiro.", "error");
+            return;
+          }
+
+          const { error } = await sb.from("push_subscriptions").upsert({
+            user_id: currentUser.id,
+            endpoint: sub.endpoint,
+            p256dh: keys.p256dh,
+            auth: keys.auth,
+          }, { onConflict: "endpoint" });
+
+          if (error) throw error;
+          btn.textContent = "🔔 Notificações Ativas";
+          btn.style.background = "#16a34a";
+          showToast("Notificações ativadas com sucesso neste dispositivo!");
+        } catch (err) {
+          showToast("Erro ao ativar notificações: " + err.message, "error");
+        }
+      }
+
+      btn.onclick = ativarPush;
+      document.body.appendChild(btn);
+    })();
   </script>
 </body>
 </html>
