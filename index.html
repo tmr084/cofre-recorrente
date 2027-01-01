@@ -10,7 +10,7 @@
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/svg+xml" href="icon.svg" />
   <link rel="apple-touch-icon" href="icon.svg" />
-  <title>Contas da Casa WebApp— Facturas, Seguros e Subscrições</title>
+  <title>Contas da Casa — Seguros, Subscrições e Faturas</title>
 
   <!-- Fonte Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -20,7 +20,7 @@
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
-        tailwind.config = {
+    tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
@@ -63,7 +63,7 @@
 
   <!-- ==================== ECRÃ DE CARREGAMENTO ==================== -->
   <div id="loading-screen" class="fixed inset-0 z-40 flex flex-col items-center justify-center bg-slate-50 dark:bg-slate-950">
-    <img src="icon.svg" alt="CofreRecorrente" class="w-12 h-12 rounded-2xl shadow-lg mb-4 animate-pulse" />
+    <img src="icon.svg" alt="Contas da Casa" class="w-12 h-12 rounded-2xl shadow-lg mb-4 animate-pulse" />
     <p class="text-sm font-medium text-slate-500 dark:text-slate-400">A ligar ao cofre seguro...</p>
   </div>
 
@@ -72,10 +72,7 @@
     <div class="max-w-md w-full bg-white dark:bg-slate-900 rounded-3xl p-6 border border-amber-300 dark:border-amber-800 shadow-xl space-y-3">
       <h2 class="text-lg font-bold text-amber-600 dark:text-amber-400">Falta configurar o Supabase</h2>
       <p class="text-sm text-slate-600 dark:text-slate-300">
-        Abre o ficheiro <code class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono text-xs">index.html</code> e substitui
-        <code class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono text-xs">COLA_AQUI_O_TEU_SUPABASE_URL</code> e
-        <code class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono text-xs">COLA_AQUI_A_TUA_ANON_KEY</code>
-        pelas chaves do teu projeto Supabase (Project Settings &rarr; API).
+        Configura o URL e a chave pública no <code class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono text-xs">index.html</code>.
       </p>
     </div>
   </div>
@@ -85,10 +82,10 @@
     <div class="w-full max-w-md bg-white dark:bg-slate-900 rounded-3xl shadow-xl border border-slate-200/80 dark:border-slate-800 p-6 sm:p-8 animate-fade-in">
       <div class="flex items-center justify-between mb-6">
         <div class="flex items-center gap-3">
-          <img src="icon.svg" alt="CofreRecorrente" class="w-11 h-11 rounded-2xl shadow-md shrink-0" />
+          <img src="icon.svg" alt="Contas da Casa" class="w-11 h-11 rounded-2xl shadow-md shrink-0" />
           <div>
             <h1 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">Contas da Casa - WebApp</h1>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Facturas, Seguros e Subscrições</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Seguros, Subscrições e Faturas</p>
           </div>
         </div>
         <button id="auth-theme-toggle" type="button" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition" title="Alternar tema">
@@ -99,7 +96,7 @@
 
       <div class="mb-5">
         <h2 id="auth-title" class="text-lg font-semibold text-slate-900 dark:text-white">Acesso Seguro</h2>
-        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Os teus contratos e printscreens ficam encriptados e isolados na tua conta.</p>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Os teus contratos e printscreens ficam encriptados e protegidos.</p>
       </div>
 
       <div class="grid grid-cols-2 p-1 rounded-2xl bg-slate-100 dark:bg-slate-800 mb-5">
@@ -132,9 +129,9 @@
     <header class="sticky top-0 z-30 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
         <div class="flex items-center gap-2.5 min-w-0">
-          <img src="icon.svg" alt="CofreRecorrente" class="w-9 h-9 rounded-xl shadow-sm shrink-0" />
+          <img src="icon.svg" alt="Contas da Casa" class="w-9 h-9 rounded-xl shadow-sm shrink-0" />
           <div class="truncate">
-            <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900 dark:text-white leading-tight truncate">Contas da Casa</h1>
+            <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900 dark:text-white leading-tight truncate">Contas da Casa - WebApp</h1>
             <p id="user-badge" class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Sessão segura</p>
           </div>
         </div>
@@ -195,7 +192,7 @@
             </span>
           </div>
           <p id="metric-monthly" class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">0,00 €</p>
-          <p class="text-[11px] text-slate-400 mt-1">Recorrentes / mês</p>
+          <p class="text-[11px] text-slate-400 mt-1">Ativos recorrentes / mês</p>
         </div>
 
         <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm">
@@ -228,7 +225,7 @@
             </span>
           </div>
           <p id="metric-total" class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">0</p>
-          <p class="text-[11px] text-slate-400 mt-1">Contratos e faturas</p>
+          <p class="text-[11px] text-slate-400 mt-1">Ativos + histórico</p>
         </div>
       </section>
 
@@ -243,26 +240,54 @@
 
       <!-- ==================== PESQUISA, FILTROS E ORDENAÇÃO ==================== -->
       <section class="space-y-3">
-        <div class="flex flex-col sm:flex-row gap-3">
+        <div class="flex flex-col lg:flex-row gap-2.5">
           <div class="relative flex-1">
             <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
-            <input id="search-input" type="text" placeholder="Pesquisar por nome, entidade, referência ou notas..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            <input id="search-input" type="text" placeholder="Pesquisar (ex: Luz, EDP, Seguro, referência)..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500" />
           </div>
-          <div class="flex gap-2 sm:w-auto">
-            <select id="status-filter" class="flex-1 sm:w-40 px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-sm font-medium text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500">
-              <option value="all">Estado: Todos</option>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <select id="tag-filter" class="px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <option value="all">Tipo: Todos</option>
+              <option value="Fatura">Fatura</option>
+              <option value="Seguro">Seguro</option>
+              <option value="Imposto">Imposto</option>
+              <option value="Manutenção">Manutenção</option>
+              <option value="Prestação">Prestação</option>
+              <option value="Subscrição">Subscrição</option>
+              <option value="Outro">Outro</option>
+            </select>
+            <select id="year-filter" class="px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <option value="all">Ano: Todos</option>
+            </select>
+            <select id="status-filter" class="px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <option value="active">Estado: Ativos</option>
+              <option value="all">Todos (+ Histórico)</option>
               <option value="unpaid">Por Pagar</option>
               <option value="urgent">Alerta (≤ aviso)</option>
               <option value="paid">Pagos ✓</option>
+              <option value="archived">Só Histórico</option>
             </select>
-            <select id="sort-select" class="flex-1 sm:w-48 px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-sm font-medium text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <select id="sort-select" class="px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500">
               <option value="renewal">Data limite</option>
+              <option value="newest">Mais recentes</option>
               <option value="cost">Maior valor</option>
               <option value="name">Nome (A-Z)</option>
             </select>
           </div>
         </div>
         <div id="category-filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+
+        <!-- RESUMO DO FILTRO ATUAL (TOTAL REAL GASTO) -->
+        <div id="filter-summary" class="hidden rounded-2xl bg-blue-50/80 dark:bg-blue-950/40 border border-blue-200/80 dark:border-blue-900/70 px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+          <div class="flex items-center gap-2 text-slate-700 dark:text-slate-200">
+            <span class="font-bold text-blue-700 dark:text-blue-300" id="filter-summary-count">0 registos</span>
+            <span class="text-slate-400">•</span>
+            <span>Total filtrado: <strong id="filter-summary-total" class="text-slate-900 dark:text-white">0,00 €</strong></span>
+            <span class="hidden sm:inline text-slate-400">•</span>
+            <span class="hidden sm:inline text-emerald-700 dark:text-emerald-400">Pagos: <strong id="filter-summary-paid">0,00 €</strong></span>
+          </div>
+          <button id="btn-clear-filters" type="button" class="hidden text-xs font-semibold text-blue-700 dark:text-blue-300 hover:underline">Limpar filtros</button>
+        </div>
       </section>
 
       <!-- ==================== LISTA DE CONTRATOS / FATURAS ==================== -->
@@ -316,7 +341,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label for="field-name" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Nome *</label>
-            <input id="field-name" type="text" required placeholder="Ex: Fatura Luz / Seguro Auto" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            <input id="field-name" type="text" required placeholder="Ex: Luz / Seguro Auto" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
           </div>
           <div>
             <label for="field-provider" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Entidade / Fornecedor *</label>
@@ -324,10 +349,10 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div>
             <label for="field-category" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Categoria *</label>
-            <select id="field-category" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <select id="field-category" required class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
               <option value="Facturas a pagar">Facturas a pagar</option>
               <option value="Carolina">Carolina</option>
               <option value="Casa">Casa</option>
@@ -337,8 +362,20 @@
             </select>
           </div>
           <div>
+            <label for="field-tag" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Tipo / Etiqueta *</label>
+            <select id="field-tag" required class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <option value="Fatura">Fatura</option>
+              <option value="Seguro">Seguro</option>
+              <option value="Imposto">Imposto</option>
+              <option value="Manutenção">Manutenção</option>
+              <option value="Prestação">Prestação</option>
+              <option value="Subscrição">Subscrição</option>
+              <option value="Outro">Outro</option>
+            </select>
+          </div>
+          <div>
             <label for="field-periodicity" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Periodicidade *</label>
-            <select id="field-periodicity" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <select id="field-periodicity" required class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
               <option value="Única">Única (Fatura pontual)</option>
               <option value="Mensal">Mensal</option>
               <option value="Trimestral">Trimestral</option>
@@ -441,13 +478,9 @@
 
   <!-- ==================== LÓGICA DA APLICAÇÃO (SUPABASE) ==================== -->
   <script>
-    // =========================================================================
-    // 1. CONFIGURAÇÃO SUPABASE
-    // =========================================================================
     const SUPABASE_URL = "https://keamnrivtllgqlavydrj.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_COBXUCexCtK83lP79UODtA_01nSRJ15";
 
-    // Registar Service Worker (para instalar como app no telemóvel)
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('sw.js').catch(() => {});
     }
@@ -456,7 +489,9 @@
     let currentUser = null;
     let contracts = [];
     let selectedCategory = 'Todos';
-    let statusFilter = 'all';
+    let tagFilter = 'all';
+    let yearFilter = 'all';
+    let statusFilter = 'active';
     let searchQuery = '';
     let sortBy = 'renewal';
     let authMode = 'login';
@@ -504,7 +539,7 @@
     const CATEGORY_LIST = Object.keys(CATEGORIES);
 
     // =========================================================================
-    // 2. UTILITÁRIOS
+    // UTILITÁRIOS
     // =========================================================================
     const formatEUR = (val) => new Intl.NumberFormat('pt-PT', { style: 'currency', currency: 'EUR' }).format(Number(val) || 0);
 
@@ -513,6 +548,8 @@
       const [y, m, d] = isoDate.split('-');
       return `${d}/${m}/${y}`;
     };
+
+    const getYearFromDate = (isoDate) => (isoDate ? isoDate.split('-')[0] : '');
 
     const getDaysRemaining = (isoDate) => {
       const today = new Date();
@@ -581,7 +618,7 @@
     };
 
     // =========================================================================
-    // 3. TEMA CLARO / ESCURO
+    // TEMA CLARO / ESCURO
     // =========================================================================
     const initTheme = () => {
       const saved = localStorage.getItem('cofre-theme');
@@ -598,7 +635,7 @@
     initTheme();
 
     // =========================================================================
-    // 4. INICIALIZAÇÃO SUPABASE E AUTENTICAÇÃO
+    // AUTENTICAÇÃO
     // =========================================================================
     const loadingScreen = document.getElementById('loading-screen');
     const authScreen = document.getElementById('auth-screen');
@@ -638,7 +675,6 @@
       }
     };
 
-    // Separadores Entrar / Criar Conta
     const tabLogin = document.getElementById('tab-login');
     const tabRegister = document.getElementById('tab-register');
     const authSubmitBtn = document.getElementById('auth-submit-btn');
@@ -701,7 +737,7 @@
     });
 
     // =========================================================================
-    // 5. OPERAÇÕES CRUD + STORAGE PRIVADO NO SUPABASE
+    // CRUD + HISTÓRICO REAL NO SUPABASE
     // =========================================================================
     const fetchContracts = async () => {
       if (!currentUser) return;
@@ -767,7 +803,7 @@
         } else {
           const { error } = await sb
             .from('contracts')
-            .insert({ ...payload, user_id: currentUser.id });
+            .insert({ ...payload, user_id: currentUser.id, is_archived: false });
           if (error) throw error;
           showToast('Novo registo guardado!');
         }
@@ -793,24 +829,55 @@
       await fetchContracts();
     };
 
+    // MANTÉM A FATURA PAGA NO HISTÓRICO E CRIA O CARTÃO DO PRÓXIMO PERÍODO
     const advanceToNextPeriod = async (item) => {
       const nextDate = advanceRenewalDate(item.renewal_date, item.periodicity);
-      const { error } = await sb
+
+      // 1. Arquivar a fatura atual no histórico (fica guardada como Paga, sem duplicar Custo Mensal)
+      const { error: archErr } = await sb
         .from('contracts')
-        .update({
-          renewal_date: nextDate,
-          is_paid: false,
-          mb_reference: null,
-          updated_at: new Date().toISOString()
-        })
+        .update({ is_paid: true, is_archived: true, updated_at: new Date().toISOString() })
         .eq('id', item.id);
 
-      if (error) {
-        showToast('Erro ao avançar data.', 'error');
+      if (archErr) {
+        showToast('Erro ao guardar no histórico.', 'error');
         return;
       }
-      showToast(`"${item.name}" avançado para ${formatDatePT(nextDate)}!`);
+
+      // 2. Criar o novo registo para o próximo período
+      const newRecord = {
+        user_id: currentUser.id,
+        name: item.name,
+        provider: item.provider,
+        category: item.category,
+        tag: item.tag || 'Fatura',
+        amount: item.amount,
+        periodicity: item.periodicity,
+        renewal_date: nextDate,
+        notice_days: item.notice_days ?? 3,
+        auto_renew: Boolean(item.auto_renew),
+        is_paid: false,
+        is_archived: false,
+        mb_entity: item.mb_entity || null,
+        mb_reference: null,
+        attachment_path: null,
+        notes: item.notes || null
+      };
+
+      const { data: inserted, error: insErr } = await sb
+        .from('contracts')
+        .insert(newRecord)
+        .select()
+        .single();
+
+      if (insErr) {
+        showToast('Erro ao criar próximo período.', 'error');
+        return;
+      }
+
+      showToast(`Histórico guardado! Criado próximo período (${formatDatePT(nextDate)}).`);
       await fetchContracts();
+      if (inserted) openContractModal(inserted);
     };
 
     const deleteContract = async (item) => {
@@ -838,15 +905,17 @@
       const samples = [
         {
           user_id: currentUser.id,
-          name: 'Fatura Eletricidade',
+          name: 'Luz',
           provider: 'EDP Comercial',
-          category: 'Facturas a pagar',
+          category: 'Casa',
+          tag: 'Fatura',
           amount: 64.80,
           periodicity: 'Mensal',
           renewal_date: addDays(2),
           notice_days: 3,
           auto_renew: false,
           is_paid: false,
+          is_archived: false,
           mb_entity: '20174',
           mb_reference: '482 910 334',
           notes: 'Pagar por Multibanco antes da data limite.'
@@ -856,39 +925,30 @@
           name: 'Seguro Automóvel',
           provider: 'Fidelidade',
           category: 'Carro',
+          tag: 'Seguro',
           amount: 342.50,
           periodicity: 'Anual',
           renewal_date: addDays(18),
           notice_days: 30,
           auto_renew: true,
           is_paid: false,
-          notes: 'Apólice nº AU-8841209 • Danos próprios + Assistência em viagem.'
+          is_archived: false,
+          notes: 'Apólice nº AU-8841209 • Danos próprios + Assistência.'
         },
         {
           user_id: currentUser.id,
           name: 'Seguro Multirriscos Casa',
           provider: 'Tranquilidade',
           category: 'Casa',
+          tag: 'Seguro',
           amount: 165.00,
           periodicity: 'Anual',
           renewal_date: addDays(112),
           notice_days: 30,
           auto_renew: true,
           is_paid: true,
+          is_archived: false,
           notes: 'Pago e renovado para o ano corrente.'
-        },
-        {
-          user_id: currentUser.id,
-          name: 'YouTube Premium Família',
-          provider: 'Google',
-          category: 'Subscrições',
-          amount: 17.99,
-          periodicity: 'Mensal',
-          renewal_date: addDays(9),
-          notice_days: 3,
-          auto_renew: true,
-          is_paid: false,
-          notes: 'Débito no cartão virtual MB WAY.'
         }
       ];
 
@@ -903,12 +963,29 @@
     document.getElementById('btn-load-samples').addEventListener('click', loadSampleData);
 
     // =========================================================================
-    // 6. RENDERIZAÇÃO
+    // RENDERIZAÇÃO
     // =========================================================================
     const renderAll = () => {
+      renderYearFilterOptions();
       renderDashboard();
       renderCategoryFilters();
       renderContractsList();
+    };
+
+    const renderYearFilterOptions = () => {
+      const select = document.getElementById('year-filter');
+      const currentYear = String(new Date().getFullYear());
+      const years = new Set([currentYear]);
+      contracts.forEach((c) => {
+        const y = getYearFromDate(c.renewal_date);
+        if (y) years.add(y);
+      });
+      const sortedYears = Array.from(years).sort((a, b) => b.localeCompare(a));
+      const prevValue = yearFilter;
+      select.innerHTML = `<option value="all">Ano: Todos</option>` +
+        sortedYears.map((y) => `<option value="${y}">${y}</option>`).join('');
+      select.value = sortedYears.includes(prevValue) ? prevValue : 'all';
+      yearFilter = select.value;
     };
 
     const renderDashboard = () => {
@@ -917,6 +994,7 @@
       const categoryTotals = {};
 
       contracts.forEach((c) => {
+        if (c.is_archived) return; // Histórico não duplica o custo mensal
         const monthly = getMonthlyEquivalent(c.amount, c.periodicity);
         totalMonthly += monthly;
         if (monthly > 0) {
@@ -973,9 +1051,13 @@
 
     const renderCategoryFilters = () => {
       const container = document.getElementById('category-filters');
+      const visibleBase = statusFilter === 'active'
+        ? contracts.filter((c) => !c.is_archived)
+        : contracts;
+
       container.innerHTML = CATEGORY_LIST.map((cat) => {
         const isActive = selectedCategory === cat;
-        const count = cat === 'Todos' ? contracts.length : contracts.filter((c) => c.category === cat).length;
+        const count = cat === 'Todos' ? visibleBase.length : visibleBase.filter((c) => c.category === cat).length;
         const activeClass = isActive
           ? 'bg-blue-600 text-white border-blue-600 shadow-sm shadow-blue-600/20'
           : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800';
@@ -1000,10 +1082,12 @@
       const grid = document.getElementById('contracts-grid');
       const emptyState = document.getElementById('empty-state');
       const noResultsState = document.getElementById('no-results-state');
+      const summaryBox = document.getElementById('filter-summary');
 
       if (contracts.length === 0) {
         emptyState.classList.remove('hidden');
         noResultsState.classList.add('hidden');
+        summaryBox.classList.add('hidden');
         grid.innerHTML = '';
         return;
       }
@@ -1011,29 +1095,49 @@
 
       let filtered = contracts.filter((c) => {
         const matchesCat = selectedCategory === 'Todos' || c.category === selectedCategory;
+        const itemTag = c.tag || 'Fatura';
+        const matchesTag = tagFilter === 'all' || itemTag === tagFilter;
+        const matchesYear = yearFilter === 'all' || getYearFromDate(c.renewal_date) === yearFilter;
+
         const q = searchQuery.toLowerCase();
         const matchesSearch = !q ||
           (c.name || '').toLowerCase().includes(q) ||
           (c.provider || '').toLowerCase().includes(q) ||
+          itemTag.toLowerCase().includes(q) ||
           (c.mb_reference || '').toLowerCase().includes(q) ||
           (c.notes || '').toLowerCase().includes(q);
 
         const days = getDaysRemaining(c.renewal_date);
         const notice = Number(c.notice_days ?? 3);
         let matchesStatus = true;
-        if (statusFilter === 'unpaid') matchesStatus = !c.is_paid;
+        if (statusFilter === 'active') matchesStatus = !c.is_archived;
+        if (statusFilter === 'archived') matchesStatus = Boolean(c.is_archived);
+        if (statusFilter === 'unpaid') matchesStatus = !c.is_paid && !c.is_archived;
         if (statusFilter === 'paid') matchesStatus = Boolean(c.is_paid);
-        if (statusFilter === 'urgent') matchesStatus = !c.is_paid && days <= notice;
+        if (statusFilter === 'urgent') matchesStatus = !c.is_paid && !c.is_archived && days <= notice;
 
-        return matchesCat && matchesSearch && matchesStatus;
+        return matchesCat && matchesTag && matchesYear && matchesSearch && matchesStatus;
       });
 
       filtered.sort((a, b) => {
+        if (sortBy === 'newest') return (b.renewal_date || '').localeCompare(a.renewal_date || '');
+        if (Boolean(a.is_archived) !== Boolean(b.is_archived)) return a.is_archived ? 1 : -1;
         if (a.is_paid !== b.is_paid) return a.is_paid ? 1 : -1;
         if (sortBy === 'renewal') return getDaysRemaining(a.renewal_date) - getDaysRemaining(b.renewal_date);
         if (sortBy === 'cost') return Number(b.amount) - Number(a.amount);
         return (a.name || '').localeCompare(b.name || '', 'pt');
       });
+
+      // Atualizar barra de resumo do filtro (Total real gasto)
+      const totalFiltered = filtered.reduce((sum, c) => sum + (Number(c.amount) || 0), 0);
+      const totalPaidFiltered = filtered.filter((c) => c.is_paid).reduce((sum, c) => sum + (Number(c.amount) || 0), 0);
+      summaryBox.classList.remove('hidden');
+      document.getElementById('filter-summary-count').textContent = `${filtered.length} ${filtered.length === 1 ? 'registo' : 'registos'}`;
+      document.getElementById('filter-summary-total').textContent = formatEUR(totalFiltered);
+      document.getElementById('filter-summary-paid').textContent = formatEUR(totalPaidFiltered);
+
+      const hasCustomFilter = selectedCategory !== 'Todos' || tagFilter !== 'all' || yearFilter !== 'all' || statusFilter !== 'active' || searchQuery !== '';
+      document.getElementById('btn-clear-filters').classList.toggle('hidden', !hasCustomFilter);
 
       if (filtered.length === 0) {
         noResultsState.classList.remove('hidden');
@@ -1047,10 +1151,14 @@
         const notice = Number(c.notice_days ?? 3);
         const monthly = getMonthlyEquivalent(c.amount, c.periodicity);
         const catMeta = CATEGORIES[c.category] || DEFAULT_CATEGORY_META;
+        const itemTag = c.tag || 'Fatura';
 
         let statusBadge = '';
         let cardBorder = 'border-slate-200/80 dark:border-slate-800';
-        if (c.is_paid) {
+        if (c.is_archived) {
+          statusBadge = `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300">Histórico • Pago ✓</span>`;
+          cardBorder = 'border-slate-200 dark:border-slate-800 opacity-75';
+        } else if (c.is_paid) {
           statusBadge = `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">✓ Pago</span>`;
           cardBorder = 'border-emerald-200 dark:border-emerald-900/60 opacity-85';
         } else if (days < 0) {
@@ -1094,9 +1202,12 @@
             <div>
               <div class="flex items-start justify-between gap-3 mb-3">
                 <div class="min-w-0">
-                  <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-[11px] font-semibold mb-2 ${catMeta.badge}">
-                    ${catMeta.icon}
-                    <span>${escapeHTML(c.category)}</span>
+                  <div class="flex flex-wrap items-center gap-1.5 mb-2">
+                    <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-[11px] font-semibold ${catMeta.badge}">
+                      ${catMeta.icon}
+                      <span>${escapeHTML(c.category)}</span>
+                    </div>
+                    <span class="inline-flex items-center px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[11px] font-semibold">${escapeHTML(itemTag)}</span>
                   </div>
                   <h3 class="text-base font-bold text-slate-900 dark:text-white truncate">${escapeHTML(c.name)}</h3>
                   <p class="text-xs font-medium text-slate-500 dark:text-slate-400 truncate">${escapeHTML(c.provider)}</p>
@@ -1138,15 +1249,17 @@
 
             <!-- Ações Rápidas -->
             <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
-              <button type="button" data-action="toggle-paid" data-id="${c.id}" class="flex-1 py-2 px-3 rounded-xl ${c.is_paid ? 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300' : 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm shadow-emerald-600/20'} text-xs font-semibold transition flex items-center justify-center gap-1.5">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
-                ${c.is_paid ? 'Desmarcar Pago' : 'Marcar Pago ✓'}
-              </button>
-              ${c.is_paid && c.periodicity !== 'Única' ? `
-                <button type="button" data-action="advance" data-id="${c.id}" class="py-2 px-3 rounded-xl bg-blue-50 dark:bg-blue-950/60 hover:bg-blue-100 dark:hover:bg-blue-900/60 text-blue-700 dark:text-blue-300 text-xs font-semibold transition" title="Avançar para a próxima data">
-                  ↻ Próx. Período
+              ${!c.is_archived ? `
+                <button type="button" data-action="toggle-paid" data-id="${c.id}" class="flex-1 py-2 px-3 rounded-xl ${c.is_paid ? 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300' : 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm shadow-emerald-600/20'} text-xs font-semibold transition flex items-center justify-center gap-1.5">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+                  ${c.is_paid ? 'Desmarcar Pago' : 'Marcar Pago ✓'}
                 </button>
-              ` : ''}
+                ${c.is_paid && c.periodicity !== 'Única' ? `
+                  <button type="button" data-action="advance" data-id="${c.id}" class="py-2 px-3 rounded-xl bg-blue-50 dark:bg-blue-950/60 hover:bg-blue-100 dark:hover:bg-blue-900/60 text-blue-700 dark:text-blue-300 text-xs font-semibold transition" title="Guardar no histórico e criar o próximo período">
+                    ↻ Próx. Período
+                  </button>
+                ` : ''}
+              ` : `<span class="flex-1 text-xs font-medium text-slate-400">Guardado no histórico</span>`}
               <button type="button" data-action="edit" data-id="${c.id}" class="py-2 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold transition">
                 Editar
               </button>
@@ -1177,7 +1290,7 @@
     };
 
     // =========================================================================
-    // 7. MODAIS, FILTROS E EXPORTAÇÃO
+    // MODAIS, FILTROS E EXPORTAÇÃO
     // =========================================================================
     const contractModal = document.getElementById('contract-modal');
     const contractForm = document.getElementById('contract-form');
@@ -1195,6 +1308,7 @@
         document.getElementById('field-provider').value = item.provider || '';
         const catSelect = document.getElementById('field-category');
         catSelect.value = CATEGORIES[item.category] && item.category !== 'Todos' ? item.category : 'Facturas a pagar';
+        document.getElementById('field-tag').value = item.tag || 'Fatura';
         document.getElementById('field-periodicity').value = item.periodicity || 'Mensal';
         document.getElementById('field-amount').value = item.amount ?? '';
         document.getElementById('field-renewal').value = item.renewal_date || '';
@@ -1211,6 +1325,7 @@
         document.getElementById('modal-title').textContent = 'Novo Registo';
         document.getElementById('field-id').value = '';
         document.getElementById('field-existing-attachment').value = '';
+        document.getElementById('field-tag').value = 'Fatura';
         document.getElementById('field-notice').value = 3;
         document.getElementById('field-auto').checked = false;
         const nextWeek = new Date();
@@ -1239,6 +1354,7 @@
         name: document.getElementById('field-name').value.trim(),
         provider: document.getElementById('field-provider').value.trim(),
         category: document.getElementById('field-category').value,
+        tag: document.getElementById('field-tag').value,
         periodicity: document.getElementById('field-periodicity').value,
         amount: parseFloat(document.getElementById('field-amount').value) || 0,
         renewal_date: document.getElementById('field-renewal').value,
@@ -1282,11 +1398,39 @@
 
     // Filtros
     document.getElementById('search-input').addEventListener('input', (e) => { searchQuery = e.target.value.trim(); renderContractsList(); });
-    document.getElementById('status-filter').addEventListener('change', (e) => { statusFilter = e.target.value; renderContractsList(); });
+    document.getElementById('tag-filter').addEventListener('change', (e) => { tagFilter = e.target.value; renderContractsList(); });
+    document.getElementById('year-filter').addEventListener('change', (e) => {
+      yearFilter = e.target.value;
+      // Ao escolher um ano específico, inclui também o histórico automaticamente para ver o total anual real
+      if (yearFilter !== 'all' && statusFilter === 'active') {
+        statusFilter = 'all';
+        document.getElementById('status-filter').value = 'all';
+      }
+      renderCategoryFilters();
+      renderContractsList();
+    });
+    document.getElementById('status-filter').addEventListener('change', (e) => {
+      statusFilter = e.target.value;
+      renderCategoryFilters();
+      renderContractsList();
+    });
     document.getElementById('sort-select').addEventListener('change', (e) => { sortBy = e.target.value; renderContractsList(); });
     document.getElementById('btn-filter-urgent').addEventListener('click', () => {
       statusFilter = 'urgent';
       document.getElementById('status-filter').value = 'urgent';
+      renderContractsList();
+    });
+    document.getElementById('btn-clear-filters').addEventListener('click', () => {
+      selectedCategory = 'Todos';
+      tagFilter = 'all';
+      yearFilter = 'all';
+      statusFilter = 'active';
+      searchQuery = '';
+      document.getElementById('search-input').value = '';
+      document.getElementById('tag-filter').value = 'all';
+      document.getElementById('year-filter').value = 'all';
+      document.getElementById('status-filter').value = 'active';
+      renderCategoryFilters();
       renderContractsList();
     });
 
@@ -1306,18 +1450,18 @@
 
     document.getElementById('btn-export-csv').addEventListener('click', () => {
       if (!contracts.length) return showToast('Não há registos para exportar.', 'info');
-      const headers = ['Nome', 'Entidade', 'Categoria', 'Valor', 'Periodicidade', 'Data Limite', 'Pago', 'Entidade MB', 'Referencia MB', 'Notas'];
+      const headers = ['Nome', 'Entidade', 'Categoria', 'Tipo', 'Valor', 'Periodicidade', 'Data Limite', 'Pago', 'Histórico', 'Entidade MB', 'Referencia MB', 'Notas'];
       const rows = contracts.map((c) => [
-        c.name, c.provider, c.category, c.amount, c.periodicity, formatDatePT(c.renewal_date),
-        c.is_paid ? 'Sim' : 'Não', c.mb_entity || '', c.mb_reference || '', c.notes || ''
+        c.name, c.provider, c.category, c.tag || 'Fatura', c.amount, c.periodicity, formatDatePT(c.renewal_date),
+        c.is_paid ? 'Sim' : 'Não', c.is_archived ? 'Sim' : 'Não', c.mb_entity || '', c.mb_reference || '', c.notes || ''
       ].map((v) => `"${String(v).replace(/"/g, '""')}"`).join(';'));
-      downloadFile('\uFEFF' + [headers.join(';'), ...rows].join('\n'), `cofre-recorrente-${new Date().toISOString().split('T')[0]}.csv`, 'text/csv;charset=utf-8;');
+      downloadFile('\uFEFF' + [headers.join(';'), ...rows].join('\n'), `contas-da-casa-${new Date().toISOString().split('T')[0]}.csv`, 'text/csv;charset=utf-8;');
       showToast('CSV exportado!');
     });
 
     document.getElementById('btn-export-json').addEventListener('click', () => {
       if (!contracts.length) return showToast('Não há registos para exportar.', 'info');
-      downloadFile(JSON.stringify(contracts, null, 2), `cofre-recorrente-backup-${new Date().toISOString().split('T')[0]}.json`, 'application/json');
+      downloadFile(JSON.stringify(contracts, null, 2), `contas-da-casa-backup-${new Date().toISOString().split('T')[0]}.json`, 'application/json');
       showToast('Backup JSON exportado!');
     });
 
