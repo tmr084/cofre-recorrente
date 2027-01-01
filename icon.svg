@@ -1,5 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="112" fill="#2563eb"/>
-  <path d="M256 96l128 52v98c0 88-54.8 168.4-128 194-73.2-25.6-128-106-128-194v-98l128-52z" fill="none" stroke="#ffffff" stroke-width="28" stroke-linejoin="round"/>
-  <path d="M204 258l36 36 74-78" fill="none" stroke="#ffffff" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+  <defs>
+    <linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0F172A" />
+      <stop offset="100%" stop-color="#1E3A8A" />
+    </linearGradient>
+    <linearGradient id="roof" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F97316" />
+      <stop offset="100%" stop-color="#EA580C" />
+    </linearGradient>
+  </defs>
+
+  <rect width="512" height="512" rx="112" fill="url(#bg1)" />
+
+  <!-- Texto CASA em cima -->
+  <text x="256" y="102" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="56" font-weight="800" letter-spacing="8" fill="#FFFFFF">CASA</text>
+
+  <!-- Corpo da casa -->
+  <path d="M128 292 L256 188 L384 292 V428 C384 442 372 454 358 454 H154 C140 454 128 442 128 428 Z" fill="#FFFFFF" />
+
+  <!-- Telhado laranja -->
+  <path d="M96 292 L256 160 L416 292" fill="none" stroke="url(#roof)" stroke-width="34" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- Símbolo € no centro -->
+  <text x="256" y="394" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="136" font-weight="800" fill="#1E3A8A">€</text>
 </svg>
