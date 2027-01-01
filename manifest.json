@@ -1,6 +1,6 @@
 {
-  "name": "CofreRecorrente — Seguros e Faturas",
-  "short_name": "CofreRecorrente",
+  "name": "Contas da Casa — WebApp",
+  "short_name": "Contas da Casa",
   "description": "Gestão privada de seguros, subscrições e faturas a pagar com referências Multibanco.",
   "start_url": "/",
   "display": "standalone",
